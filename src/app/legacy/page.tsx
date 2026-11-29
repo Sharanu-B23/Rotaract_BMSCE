@@ -18,7 +18,6 @@ const legacyData = legacyDataRaw as LegacyYear[];
 
 export default function LegacyPage() {
     const lastYearData = legacyData[0]; // 2025-26
-    const pastPresidents = legacyData; // All of them
 
     return (
         <div className="w-full min-h-screen bg-rotaract-surface font-body pb-24">
@@ -53,7 +52,7 @@ export default function LegacyPage() {
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                        {pastPresidents.map((yearData, idx) => (
+                        {legacyData.map((yearData, idx) => (
                             <motion.div
                                 key={yearData.year}
                                 initial={{ opacity: 0, y: 20 }}
@@ -89,7 +88,7 @@ export default function LegacyPage() {
                     <div className="flex items-center gap-2 mb-8">
                         <Users className="w-6 h-6 text-rotaract-cranberry" />
                         <h2 className="text-3xl font-extrabold font-heading text-rotaract-navy">
-                            ({lastYearData.year})
+                            Team of {lastYearData.year}
                         </h2>
                     </div>
 
@@ -109,7 +108,7 @@ export default function LegacyPage() {
                             <div className="absolute inset-0 bg-gradient-to-t from-rotaract-navy/80 via-rotaract-navy/20 to-transparent" />
                             <div className="absolute bottom-0 left-0 p-6 md:p-10 w-full">
                                 <h3 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
-                                    "{lastYearData.theme}"
+                                    &ldquo;{lastYearData.theme}&rdquo;
                                 </h3>
                                 <p className="text-white/80 text-sm md:text-base">
                                     Led by President {lastYearData.president} and Secretary {lastYearData.secretary}
